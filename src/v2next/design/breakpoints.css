@@ -1,0 +1,16 @@
+/* 刷新版の @media はここだけに書く。閾値は design/breakpoints.ts（V2.0 と同じ値）と tests/v2-guards.test.mjs で同期。 */
+@media (min-width: 761px) {
+  .crn-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'wheel tone' 'base tone'; align-items: start; }
+}
+@media (min-width: 1101px) {
+  .crn-main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+@media (max-width: 760px) {
+  /* スマホ: トーン表まで最初の画面に近づけるため、色相環を小さくする。ブランド名は読み上げ用に残して見えなくする */
+  .crn-root { --crn-wheel-max: 280px; }
+  .crn-header__version { display: none; }
+  .crn-header__name { position: absolute; width: 1%; height: 1%; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crn-root *, .crn-root *::before, .crn-root *::after { transition: none !important; }
+}

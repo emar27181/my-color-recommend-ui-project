@@ -16,6 +16,8 @@ const RGBA = /\brgba?\(/g;
 /** tokens.css・atoms は値の定義元なので直書きを許す。除外には必ず理由を書く。 */
 export const GUARD_ALLOWLIST = [
   { pathEnds: 'design/tokens.css', reason: 'トークンの定義元' },
+  { pathEnds: 'domain/defaults.ts', reason: '色データの既定値（UI の色ではない）' },
+  { pathEnds: 'domain/color.ts', reason: 'コントラスト計算の基準（白・黒）。表示色ではない' },
   { pathEnds: 'design/breakpoints.css', reason: '画面幅の定義元（breakpoints.ts と同値をテストで確認）' },
 ];
 

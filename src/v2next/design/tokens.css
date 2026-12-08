@@ -1,0 +1,66 @@
+/*
+ * 刷新版（v2next）のデザイントークン。docs/DESIGN.md が段階の規格、ここが値の唯一の定義元。
+ * 部品の CSS は var(--crn-*) だけを読む（px・色の直書きは tests/v2-guards.test.mjs が検出する）。
+ * ユーザーが選んだ色（色見本の backgroundColor）だけは動的な値なので、トークンにしない。
+ */
+html:has(.crn-root), body:has(.crn-root), #root:has(.crn-root) { height: auto; min-height: 100%; overflow-y: visible; }
+body:has(.crn-root) { background: var(--crn-page-bg, #0b0f14); }
+
+.crn-root {
+  /* 色: Primitive */
+  --crn-yellow: #ffd600;
+  --crn-yellow-strong: #ffe24d;
+  --crn-ink: #0b1220;
+  --crn-white: #ffffff;
+  --crn-black: #000000;
+  /* 色: Semantic（既定はダーク） */
+  --crn-page-bg: #0b0f14;
+  --crn-surface: #141a22;
+  --crn-surface-raised: #1a212b;
+  --crn-surface-control: #28323f;
+  --crn-surface-control-hover: #344050;
+  --crn-text: #f1f4f8;
+  --crn-text-muted: #b4becb;
+  --crn-focus: var(--crn-yellow);
+  --crn-accent: var(--crn-yellow);
+  --crn-accent-hover: var(--crn-yellow-strong);
+  --crn-on-accent: var(--crn-ink);
+  --crn-wheel-line: var(--crn-text-muted);
+
+  /* 余白（2 / 4 / 6 / 8 / 10 / 12 / 16 / 20 / 24 / 40） */
+  --crn-space-2: 2px; --crn-space-4: 4px; --crn-space-6: 6px; --crn-space-8: 8px; --crn-space-10: 10px;
+  --crn-space-12: 12px; --crn-space-16: 16px; --crn-space-20: 20px; --crn-space-24: 24px; --crn-space-40: 40px;
+  /* 文字（caption 12 / body 14 / input・title 16 / heading 20 / display 24） */
+  --crn-fs-caption: 12px; --crn-fs-body: 14px; --crn-fs-input: 16px; --crn-fs-heading: 20px; --crn-fs-display: 24px;
+  /* 角丸は役割で選ぶ */
+  --crn-radius-control: 8px; --crn-radius-card: 12px; --crn-radius-pill: 999px;
+  /* 操作部品の高さは2段階だけ */
+  --crn-control-md: 44px; --crn-control-sm: 24px;
+  /* 線 */
+  --crn-line: 1px; --crn-ring: 3px;
+  /* 部品ごとの寸法 */
+  --crn-content-max: 1200px;
+  --crn-wheel-max: 360px;
+  --crn-wheel-point: var(--crn-control-md);
+  --crn-wheel-hole: 56%;
+  /* 色相環の色（色相 0〜360 を真上から時計回り）。表示用のデータで UI の色ではない */
+  --crn-hue-spectrum: conic-gradient(from 0deg, hsl(0 85% 55%), hsl(30 85% 55%), hsl(60 85% 55%), hsl(90 85% 55%), hsl(120 85% 55%), hsl(150 85% 55%), hsl(180 85% 55%), hsl(210 85% 55%), hsl(240 85% 55%), hsl(270 85% 55%), hsl(300 85% 55%), hsl(330 85% 55%), hsl(360 85% 55%));
+  --crn-tone-axis: 48px;
+  --crn-tray-height: 96px;
+
+  color: var(--crn-text);
+  background: var(--crn-page-bg);
+  font-size: var(--crn-fs-body);
+  min-height: 100vh;
+}
+
+.crn-root[data-theme='light'] {
+  --crn-page-bg: #f6f8fb;
+  --crn-surface: #ffffff;
+  --crn-surface-raised: #e8edf3;
+  --crn-surface-control: #dbe2ea;
+  --crn-surface-control-hover: #c9d3de;
+  --crn-text: #0b1220;
+  --crn-text-muted: #2b3648;
+  --crn-focus: #7a5c00;
+}
