@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test:v2": "node --experimental-strip-types --test tests/v2-palette.test.mjs",
     "test:guards": "node --experimental-strip-types --test tests/v2-guards.test.mjs",
-    "audit:styles": "node scripts/audit-rendered-styles.mjs"
+    "audit:styles": "node scripts/audit-rendered-styles.mjs",
+    "gen:golden": "node scripts/gen-proposed-golden.mjs",
+    "test:proposed": "node --experimental-strip-types --test tests/v2-proposed.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/claude-code": "^1.0.111",
