@@ -33,3 +33,6 @@ dist-ssr
 
 # Development scripts
 generate_mapping.py
+
+# 生成物（測定結果）。手順は package.json の audit:styles
+artifacts/
