@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:v2": "node --experimental-strip-types --test tests/v2-palette.test.mjs"
+    "test:v2": "node --experimental-strip-types --test tests/v2-palette.test.mjs",
+    "test:guards": "node --experimental-strip-types --test tests/v2-guards.test.mjs",
+    "audit:styles": "node scripts/audit-rendered-styles.mjs"
   },
   "dependencies": {
     "@anthropic-ai/claude-code": "^1.0.111",
