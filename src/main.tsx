@@ -5,6 +5,7 @@ import './index.css'
 import './i18n'
 import App from './App.tsx'
 import PaletteV2Page from './v2/PaletteV2Page.tsx'
+import V2NextPage from './v2next/pages/V2NextPage.tsx'
 import { COLOR_ROUTES, landingVersion } from './routing/landing.ts'
 import { HelpPage } from './pages/HelpPage.tsx'
 import { InfoPage } from './pages/InfoPage.tsx'
@@ -37,6 +38,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path={COLOR_ROUTES.classic} element={<Layout><App /></Layout>} />
             <Route path={COLOR_ROUTES.v1} element={<Layout><App /></Layout>} />
             <Route path={COLOR_ROUTES.v2} element={<PaletteV2Page />} />
+            <Route path={COLOR_ROUTES.v2next} element={<V2NextPage />} />
             <Route path="/help" element={<Layout><HelpPage /></Layout>} />
             <Route path="/info" element={<Layout><InfoPage /></Layout>} />
             <Route path="/swipe" element={<Layout><SwipeRecommender /></Layout>} />

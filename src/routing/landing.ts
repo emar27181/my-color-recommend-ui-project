@@ -13,6 +13,8 @@ export const COLOR_ROUTES = {
   classic: '/classic',
   v1: '/v1',
   v2: '/v2',
+  /** 刷新版（提案手法の色相環・トーン表）。V2.0（/v2）はそのまま残す */
+  v2next: '/v2.1',
   experiment: '/experiment',
 } as const;
 

@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'src/v2/**'
+      - 'src/v2next/**'
+      - 'src/routing/**'
+      - 'scripts/lib/v2next-guards.mjs'
+      - 'tests/**'
       - 'src/main.tsx'
       - 'src/components/NavigationMenu.tsx'
       - 'tests/v2-palette.test.mjs'
@@ -31,5 +35,9 @@ jobs:
         run: npm ci
       - name: Validate V2 palette and legacy route
         run: npm run test:v2
+      - name: Design guards (hardcoding, raw controls, font floor)
+        run: npm run test:guards
+      - name: Proposed method matches V1 golden
+        run: npm run test:proposed
       - name: TypeScript and Vite build
         run: npm run build

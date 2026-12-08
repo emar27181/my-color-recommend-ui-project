@@ -54,6 +54,7 @@ test('eyedropper PNG is solid unmodified blocks with no margins or labels', () =
 test('V2 is default / while the original research URL keeps V1', () => {
   assert.equal(COLOR_ROUTES.home, '/');
   assert.equal(COLOR_ROUTES.v2, '/v2');
+  assert.equal(COLOR_ROUTES.v2next, '/v2.1');
   assert.equal(COLOR_ROUTES.classic, '/classic');
   assert.equal(COLOR_ROUTES.v1, '/v1');
   assert.equal(COLOR_ROUTES.experiment, '/experiment');
