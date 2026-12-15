@@ -2,6 +2,8 @@ name: V2 responsive screenshots
 
 on:
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'src/v2/**'
       - 'src/main.tsx'
@@ -21,6 +23,8 @@ permissions:
 
 jobs:
   capture:
+    # Manual asset capture remains opt-in; automatic regression runs only for release PRs.
+    if: github.event_name == 'workflow_dispatch' || (github.base_ref == 'main' && !github.event.pull_request.draft && github.event.action != 'converted_to_draft')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
