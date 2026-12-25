@@ -7,3 +7,6 @@
 
 ## 開発報告ではバージョンを必ず明記（2026-12-24・必須）
 実装・進捗・修正・完了・developリンク・/preview報告には正本の版番号、develop HEAD短縮SHA、コード更新日時(JST)、固定develop URL、実配信版/SHAと一致状態、変更URL、検証/未確認事項を必ず明記。未採番・未確認はそのまま表示し、integration未昇格の版は別記。HEAD一致の証拠なしに最新配信としない。正本: [共通開発ルール](https://github.com/emar27181/web-pattern-lab/blob/integration/docs/RULES.md)。既存CI・配信・main承認は変更しない。
+
+## 設定最下部のバージョンUI（2026-12-25）
+[共通規約](https://github.com/emar27181/web-pattern-lab/blob/integration/docs/RULES.md)に従う。版番号・実ビルド日時・SHA・更新確認・更新履歴は設定の一番下に集約し、検索欄・通常ヘッダーに重複表示しない。Lucideと文字ラベル、Atomic Design、既存トークンを再利用。公開可能な実画面だけを版/SHA・alt付きで履歴に添付可。未確認を成功扱いしない。規約のみでは版を上げず、develop昇格はユーザー承認後。
